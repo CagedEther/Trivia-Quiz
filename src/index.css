@@ -8,27 +8,27 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Quiz App Design System - Bright & Fun */
-    --background: 45 100% 80%; /* Bright yellow background */
-    --foreground: 220 15% 25%; /* Dark text for contrast */
+    /* Quiz App Design System - PubNub Theme */
+    --background: 220 45% 11%; /* PubNub dark blue background */
+    --foreground: 0 0% 100%; /* White text */
 
-    --card: 0 0% 100%; /* Pure white cards */
-    --card-foreground: 220 15% 25%;
+    --card: 220 40% 15%; /* Slightly lighter blue cards */
+    --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 25%;
+    --popover: 220 40% 15%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 45 100% 50%; /* Vibrant yellow */
-    --primary-foreground: 220 15% 25%;
+    --primary: 0 84% 60%; /* PubNub red */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 100%; /* White secondary */
-    --secondary-foreground: 220 15% 25%;
+    --secondary: 220 35% 20%; /* Darker blue secondary */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 45 30% 85%;
-    --muted-foreground: 220 15% 45%;
+    --muted: 220 30% 25%;
+    --muted-foreground: 0 0% 70%;
 
-    --accent: 45 100% 65%; /* Lighter yellow accent */
-    --accent-foreground: 220 15% 25%;
+    --accent: 0 84% 55%; /* Slightly darker red accent */
+    --accent-foreground: 0 0% 100%;
 
     --success: 142 76% 36%; /* Green for correct answers */
     --success-foreground: 0 0% 100%;
@@ -36,25 +36,25 @@ All colors MUST be HSL.
     --destructive: 0 84% 60%; /* Red for wrong answers */
     --destructive-foreground: 0 0% 100%;
 
-    --border: 45 50% 85%;
-    --input: 0 0% 100%;
-    --ring: 45 100% 50%;
+    --border: 220 30% 25%;
+    --input: 220 35% 20%;
+    --ring: 0 84% 60%;
 
     /* Custom quiz theme colors */
-    --quiz-yellow: 45 100% 65%;
-    --quiz-yellow-bright: 45 100% 50%;
-    --quiz-yellow-light: 45 100% 85%;
-    --quiz-shadow: 45 100% 40%;
+    --quiz-yellow: 0 84% 60%; /* Replace yellow with red */
+    --quiz-yellow-bright: 0 84% 55%;
+    --quiz-yellow-light: 0 84% 70%;
+    --quiz-shadow: 220 45% 8%;
 
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(45 100% 65%), hsl(45 100% 50%));
+    --gradient-primary: linear-gradient(135deg, hsl(0 84% 60%), hsl(0 84% 55%));
     --gradient-success: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 76% 45%));
     --gradient-error: linear-gradient(135deg, hsl(0 84% 60%), hsl(0 84% 50%));
 
     /* Shadows */
-    --shadow-card: 0 8px 25px -5px hsl(45 100% 40% / 0.3);
-    --shadow-button: 0 4px 15px -2px hsl(45 100% 40% / 0.4);
-    --shadow-hover: 0 12px 35px -5px hsl(45 100% 40% / 0.4);
+    --shadow-card: 0 8px 25px -5px hsl(220 45% 8% / 0.5);
+    --shadow-button: 0 4px 15px -2px hsl(220 45% 8% / 0.6);
+    --shadow-hover: 0 12px 35px -5px hsl(220 45% 8% / 0.6);
 
     /* Animations */
     --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);

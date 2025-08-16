@@ -57,9 +57,9 @@ export default {
 					foreground: 'hsl(var(--card-foreground))'
 				},
 				quiz: {
-					yellow: 'hsl(var(--quiz-yellow))',
-					'yellow-bright': 'hsl(var(--quiz-yellow-bright))',
-					'yellow-light': 'hsl(var(--quiz-yellow-light))',
+					red: 'hsl(var(--quiz-yellow))',
+					'red-bright': 'hsl(var(--quiz-yellow-bright))',
+					'red-light': 'hsl(var(--quiz-yellow-light))',
 					shadow: 'hsl(var(--quiz-shadow))'
 				},
 				sidebar: {

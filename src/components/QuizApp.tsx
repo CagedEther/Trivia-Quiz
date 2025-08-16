@@ -209,7 +209,7 @@ const QuizApp = () => {
         <div className="quiz-card max-w-md w-full animate-celebration text-center">
           <div className="mb-8">
             {isWin ? (
-              <Trophy className="w-16 h-16 mx-auto mb-4 text-quiz-yellow-bright" />
+              <Trophy className="w-16 h-16 mx-auto mb-4 text-quiz-red-bright" />
             ) : (
               <X className="w-16 h-16 mx-auto mb-4 text-destructive" />
             )}
