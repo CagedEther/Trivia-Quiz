@@ -8,35 +8,59 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Quiz App Design System - Bright & Fun */
+    --background: 45 100% 80%; /* Bright yellow background */
+    --foreground: 220 15% 25%; /* Dark text for contrast */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%; /* Pure white cards */
+    --card-foreground: 220 15% 25%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 220 15% 25%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 45 100% 50%; /* Vibrant yellow */
+    --primary-foreground: 220 15% 25%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 0 0% 100%; /* White secondary */
+    --secondary-foreground: 220 15% 25%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 45 30% 85%;
+    --muted-foreground: 220 15% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 45 100% 65%; /* Lighter yellow accent */
+    --accent-foreground: 220 15% 25%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --success: 142 76% 36%; /* Green for correct answers */
+    --success-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --destructive: 0 84% 60%; /* Red for wrong answers */
+    --destructive-foreground: 0 0% 100%;
 
-    --radius: 0.5rem;
+    --border: 45 50% 85%;
+    --input: 0 0% 100%;
+    --ring: 45 100% 50%;
+
+    /* Custom quiz theme colors */
+    --quiz-yellow: 45 100% 65%;
+    --quiz-yellow-bright: 45 100% 50%;
+    --quiz-yellow-light: 45 100% 85%;
+    --quiz-shadow: 45 100% 40%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(45 100% 65%), hsl(45 100% 50%));
+    --gradient-success: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 76% 45%));
+    --gradient-error: linear-gradient(135deg, hsl(0 84% 60%), hsl(0 84% 50%));
+
+    /* Shadows */
+    --shadow-card: 0 8px 25px -5px hsl(45 100% 40% / 0.3);
+    --shadow-button: 0 4px 15px -2px hsl(45 100% 40% / 0.4);
+    --shadow-hover: 0 12px 35px -5px hsl(45 100% 40% / 0.4);
+
+    /* Animations */
+    --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 1rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -100,6 +124,94 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  /* Quiz App Custom Components */
+  .quiz-card {
+    @apply bg-card rounded-3xl p-8 shadow-[var(--shadow-card)] border-2 border-transparent;
+    transition: all 0.3s var(--transition-smooth);
+  }
+
+  .quiz-card:hover {
+    @apply shadow-[var(--shadow-hover)];
+    transform: translateY(-2px);
+  }
+
+  .quiz-button {
+    @apply bg-secondary text-secondary-foreground rounded-2xl px-8 py-4 font-bold text-lg;
+    @apply shadow-[var(--shadow-button)] border-2 border-transparent;
+    @apply transition-all duration-300;
+    transition-timing-function: var(--transition-bounce);
+  }
+
+  .quiz-button:hover {
+    @apply shadow-[var(--shadow-hover)] -translate-y-1;
+  }
+
+  .quiz-button:active {
+    @apply translate-y-0 shadow-[var(--shadow-button)];
+  }
+
+  .quiz-title {
+    @apply text-4xl md:text-6xl font-black text-foreground text-center;
+    text-shadow: 0 2px 4px hsl(45 100% 40% / 0.3);
+  }
+
+  .quiz-subtitle {
+    @apply text-xl md:text-2xl font-semibold text-foreground/80 text-center;
+  }
+
+  /* Animation classes */
+  .animate-bounce-in {
+    animation: bounceIn 0.6s var(--transition-bounce);
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s var(--transition-smooth);
+  }
+
+  .animate-celebration {
+    animation: celebration 0.8s var(--transition-bounce);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes celebration {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  75% {
+    transform: scale(1.1) rotate(5deg);
   }
 }
