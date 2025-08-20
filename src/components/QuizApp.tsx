@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Brain, Trophy, RotateCcw, X } from "lucide-react";
@@ -163,7 +164,7 @@ const QuizApp = () => {
                   selectedAnswer !== null
                     ? selectedAnswer === index
                       ? index === question.correctAnswer
-                        ? "bg-success text-success-foreground"
+                        ? "bg-info text-info-foreground"
                         : "bg-destructive text-destructive-foreground"
                       : index === question.correctAnswer
                         ? "bg-info text-info-foreground"
@@ -181,7 +182,7 @@ const QuizApp = () => {
           {showResult && (
             <div className="text-center animate-bounce-in">
               <div className={`text-2xl font-bold mb-4 ${
-                isCorrect ? "text-success" : "text-destructive"
+                isCorrect ? "text-info" : "text-destructive"
               }`}>
                 {isCorrect ? "Correct!" : "Wrong!"}
               </div>
@@ -227,7 +228,7 @@ const QuizApp = () => {
             <div className="w-full bg-muted rounded-full h-4">
               <div 
                 className={`h-4 rounded-full transition-all duration-1000 ${
-                  isWin ? "bg-success" : "bg-destructive"
+                  isWin ? "bg-info" : "bg-destructive"
                 }`}
                 style={{ width: `${(score / sampleQuestions.length) * 100}%` }}
               />
