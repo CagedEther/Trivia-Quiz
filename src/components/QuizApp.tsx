@@ -90,10 +90,10 @@ const QuizApp = () => {
 
   const getScoreMessage = () => {
     const percentage = (score / sampleQuestions.length) * 100;
-    if (percentage >= 80) return { message: "AMAZING!", emoji: "🎉" };
-    if (percentage >= 60) return { message: "GREAT!", emoji: "🎊" };
-    if (percentage >= 40) return { message: "GOOD JOB!", emoji: "👏" };
-    return { message: "Oh no! YOU LOST!", emoji: "😅" };
+    if (percentage >= 80) return { message: "AMAZING!" };
+    if (percentage >= 60) return { message: "GREAT!" };
+    if (percentage >= 40) return { message: "GOOD JOB!" };
+    return { message: "Oh no! YOU LOST!" };
   };
 
   const renderStartScreen = () => (
@@ -166,7 +166,7 @@ const QuizApp = () => {
                         ? "bg-success text-success-foreground"
                         : "bg-destructive text-destructive-foreground"
                       : index === question.correctAnswer
-                        ? "bg-success text-success-foreground"
+                        ? "bg-info text-info-foreground"
                         : "opacity-50"
                     : ""
                 }`}
@@ -183,7 +183,7 @@ const QuizApp = () => {
               <div className={`text-2xl font-bold mb-4 ${
                 isCorrect ? "text-success" : "text-destructive"
               }`}>
-                {isCorrect ? "Correct! 🎉" : "Wrong! 😔"}
+                {isCorrect ? "Correct!" : "Wrong!"}
               </div>
               
               <Button 
@@ -201,7 +201,7 @@ const QuizApp = () => {
   };
 
   const renderFinishScreen = () => {
-    const { message, emoji } = getScoreMessage();
+    const { message } = getScoreMessage();
     const isWin = score >= sampleQuestions.length * 0.6;
     
     return (
@@ -215,7 +215,6 @@ const QuizApp = () => {
             )}
             
             <h1 className="quiz-title mb-2">{message}</h1>
-            <div className="text-6xl mb-4">{emoji}</div>
             <p className="quiz-subtitle">
               You scored {score} out of {sampleQuestions.length}!
             </p>

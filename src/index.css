@@ -33,6 +33,9 @@ All colors MUST be HSL.
     --success: 142 76% 36%; /* Green for correct answers */
     --success-foreground: 0 0% 100%;
 
+    --info: 200 95% 50%; /* Light blue for correct answer when wrong selected */
+    --info-foreground: 0 0% 100%;
+
     --destructive: 0 84% 60%; /* Red for wrong answers */
     --destructive-foreground: 0 0% 100%;
 
