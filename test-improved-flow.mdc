@@ -1,0 +1,62 @@
+# 🧪 **Test Improved Answer Flow with Playwright**
+
+## 🎯 **Test Objectives**
+1. ✅ Verify admin can send questions via PubNub (without correctAnswer)
+2. ✅ Verify players receive questions in real-time
+3. ✅ Verify players get immediate Supabase validation feedback
+4. ✅ Verify PubNub messages are sent to admin for fastest answer tracking
+5. ✅ Verify the new flow works end-to-end
+
+## 🚀 **Test Setup**
+- **Quiz**: Fresh quiz with 3 questions
+- **Players**: 2 players (TestPlayer1, TestPlayer2)
+- **Admin**: Logged in admin
+- **Questions**: Random questions from the database
+
+## 📋 **Test Steps**
+
+### **Phase 1: Admin Setup**
+1. Navigate to admin page
+2. Login as admin
+3. Create a new quiz with 3 questions
+4. Verify quiz is created and open
+
+### **Phase 2: Player Registration**
+1. Open player 1 tab
+2. Register as TestPlayer1
+3. Join the quiz
+4. Open player 2 tab
+5. Register as TestPlayer2
+6. Join the quiz
+
+### **Phase 3: Question Broadcasting**
+1. Admin sends first question
+2. Verify both players receive question simultaneously
+3. Verify question appears in real-time
+4. Verify no correctAnswer in PubNub message
+
+### **Phase 4: Answer Submission & Validation**
+1. Player 1 submits correct answer
+2. Verify immediate feedback (right/wrong)
+3. Verify PubNub message sent to admin
+4. Player 2 submits correct answer
+5. Verify immediate feedback
+6. Verify PubNub message sent to admin
+
+### **Phase 5: Admin Answer Processing**
+1. Verify admin receives both answer messages
+2. Verify timestamps are included
+3. Verify admin can determine fastest answer
+
+## 🔍 **Expected Results**
+- ✅ Players get immediate feedback via Supabase
+- ✅ No correctAnswer exposed in PubNub messages
+- ✅ Admin receives answer notifications with timestamps
+- ✅ Real-time synchronization works
+- ✅ No UI flashing or constant refreshing
+
+## 🎬 **Let's Run the Test!**
+description:
+globs:
+alwaysApply: false
+---

@@ -1,0 +1,7 @@
+---
+alwaysApply: false
+---
+
+Run a full test of the quiz using Playwright MCP, 5 questions, 2 players and an admin, each with a separate tab in the browser. Start by having the admin create a new quiz, and then run through 5 questions. The players should answer each question randomly. 
+If you can't access the Playwright MCP server, report this back. 
+

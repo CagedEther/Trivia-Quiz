@@ -1,0 +1,13 @@
+{
+  "publishKey": "pub-c-491cb7e9-8566-4d66-9f2d-ee65df5ffa82",
+  "subscribeKey": "sub-c-ebfa2dee-02e2-4a4d-83a9-f4a1ef8aa1ae",
+  "channels": [
+    "question",
+    "answer"
+  ],
+  "testMessage": {
+    "type": "TEST",
+    "message": "Hello from test script!",
+    "timestamp": "2025-08-24T21:51:48.148Z"
+  }
+}

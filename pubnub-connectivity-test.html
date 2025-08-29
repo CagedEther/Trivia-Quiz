@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PubNub Connectivity Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .connected { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .disconnected { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .connecting { background-color: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .log {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 2px 0;
+        }
+        .log-entry.timestamp { color: #6c757d; }
+        .log-entry.info { color: #0d6efd; }
+        .log-entry.success { color: #198754; }
+        .log-entry.error { color: #dc3545; }
+        .log-entry.warning { color: #fd7e14; }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover { background-color: #0056b3; }
+        button:disabled { background-color: #6c757d; cursor: not-allowed; }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #495057;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .channel-test {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔌 PubNub Connectivity Test</h1>
+        <p>This script tests PubNub connectivity to the exact channels used in the quiz app.</p>
+        
+        <!-- Configuration Section -->
+        <div class="test-section">
+            <h3>📋 Configuration</h3>
+            <div>
+                <label for="publishKey">Publish Key:</label>
+                <input type="text" id="publishKey" placeholder="Enter your PubNub publish key">
+            </div>
+            <div>
+                <label for="subscribeKey">Subscribe Key:</label>
+                <input type="text" id="subscribeKey" placeholder="Enter your PubNub subscribe key">
+            </div>
+            <div>
+                <label for="uuid">UUID:</label>
+                <input type="text" id="uuid" placeholder="Enter UUID (or leave empty for auto-generated)">
+            </div>
+            <button onclick="loadConfig()">Load from .env.local</button>
+            <button onclick="testConfig()">Test Configuration</button>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="test-section">
+            <h3>🔗 Connection Status</h3>
+            <div id="connectionStatus" class="status disconnected">Disconnected</div>
+            <button onclick="connect()" id="connectBtn">Connect to PubNub</button>
+            <button onclick="disconnect()" id="disconnectBtn" disabled>Disconnect</button>
+        </div>
+
+        <!-- Channel Testing -->
+        <div class="test-section">
+            <h3>📡 Channel Testing</h3>
+            <p>Testing the exact channels used in the quiz app:</p>
+            
+            <div class="channel-test">
+                <strong>Question Channel:</strong>
+                <button onclick="subscribeToChannel('question')" id="questionSubBtn" disabled>Subscribe</button>
+                <button onclick="unsubscribeFromChannel('question')" id="questionUnsubBtn" disabled>Unsubscribe</button>
+                <span id="questionStatus">Not subscribed</span>
+            </div>
+            
+            <div class="channel-test">
+                <strong>Answer Channel:</strong>
+                <button onclick="subscribeToChannel('answer')" id="answerSubBtn" disabled>Subscribe</button>
+                <button onclick="unsubscribeFromChannel('answer')" id="answerUnsubBtn" disabled>Unsubscribe</button>
+                <span id="answerStatus">Not subscribed</span>
+            </div>
+        </div>
+
+        <!-- Message Testing -->
+        <div class="test-section">
+            <h3>📨 Message Testing</h3>
+            <div>
+                <label for="testMessage">Test Message:</label>
+                <input type="text" id="testMessage" value='{"type": "TEST", "message": "Hello from test script!", "timestamp": "2025-01-24"}'>
+            </div>
+            <div class="channel-test">
+                <button onclick="publishToChannel('question')" id="questionPubBtn" disabled>Publish to Question Channel</button>
+                <button onclick="publishToChannel('answer')" id="answerPubBtn" disabled>Publish to Answer Channel</button>
+            </div>
+        </div>
+
+        <!-- Logs -->
+        <div class="test-section">
+            <h3>📊 Activity Logs</h3>
+            <button onclick="clearLogs()">Clear Logs</button>
+            <button onclick="exportLogs()">Export Logs</button>
+            <div id="logs" class="log"></div>
+        </div>
+    </div>
+
+    <!-- PubNub SDK -->
+    <script src="https://cdn.pubnub.com/sdk/javascript/pubnub.7.4.0.min.js"></script>
+    
+    <script>
+        let pubnub = null;
+        let isConnected = false;
+        let logs = [];
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadConfig();
+            updateUI();
+        });
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = {
+                timestamp,
+                message,
+                type
+            };
+            logs.push(logEntry);
+            
+            const logsDiv = document.getElementById('logs');
+            const entryDiv = document.createElement('div');
+            entryDiv.className = `log-entry ${type}`;
+            entryDiv.innerHTML = `<span class="timestamp">[${timestamp}]</span> ${message}`;
+            logsDiv.appendChild(entryDiv);
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+            
+            console.log(`[${timestamp}] ${message}`);
+        }
+
+        function updateUI() {
+            const statusDiv = document.getElementById('connectionStatus');
+            const connectBtn = document.getElementById('connectBtn');
+            const disconnectBtn = document.getElementById('disconnectBtn');
+            const questionSubBtn = document.getElementById('questionSubBtn');
+            const answerSubBtn = document.getElementById('answerSubBtn');
+            const questionPubBtn = document.getElementById('questionPubBtn');
+            const answerPubBtn = document.getElementById('answerPubBtn');
+            
+            if (isConnected) {
+                statusDiv.className = 'status connected';
+                statusDiv.textContent = 'Connected to PubNub';
+                connectBtn.disabled = true;
+                disconnectBtn.disabled = false;
+                questionSubBtn.disabled = false;
+                answerSubBtn.disabled = false;
+                questionPubBtn.disabled = false;
+                answerPubBtn.disabled = false;
+            } else {
+                statusDiv.className = 'status disconnected';
+                statusDiv.textContent = 'Disconnected from PubNub';
+                connectBtn.disabled = false;
+                disconnectBtn.disabled = true;
+                questionSubBtn.disabled = true;
+                answerSubBtn.disabled = true;
+                questionPubBtn.disabled = true;
+                answerPubBtn.disabled = true;
+            }
+        }
+
+        function loadConfig() {
+            // Try to load from localStorage (if previously saved)
+            const savedPublishKey = localStorage.getItem('pubnub_publish_key');
+            const savedSubscribeKey = localStorage.getItem('pubnub_subscribe_key');
+            const savedUuid = localStorage.getItem('pubnub_uuid');
+            
+            if (savedPublishKey) document.getElementById('publishKey').value = savedPublishKey;
+            if (savedSubscribeKey) document.getElementById('subscribeKey').value = savedSubscribeKey;
+            if (savedUuid) document.getElementById('uuid').value = savedUuid;
+            
+            log('Configuration loaded from localStorage', 'info');
+        }
+
+        function testConfig() {
+            const publishKey = document.getElementById('publishKey').value.trim();
+            const subscribeKey = document.getElementById('subscribeKey').value.trim();
+            const uuid = document.getElementById('uuid').value.trim() || 'test-user-' + Date.now();
+            
+            if (!publishKey || !subscribeKey) {
+                log('❌ Please enter both publish and subscribe keys', 'error');
+                return;
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('pubnub_publish_key', publishKey);
+            localStorage.setItem('pubnub_subscribe_key', subscribeKey);
+            localStorage.setItem('pubnub_uuid', uuid);
+            
+            log('✅ Configuration validated and saved', 'success');
+            log(`📋 Publish Key: ${publishKey.substring(0, 20)}...`, 'info');
+            log(`📋 Subscribe Key: ${subscribeKey.substring(0, 20)}...`, 'info');
+            log(`📋 UUID: ${uuid}`, 'info');
+        }
+
+        function connect() {
+            const publishKey = document.getElementById('publishKey').value.trim();
+            const subscribeKey = document.getElementById('subscribeKey').value.trim();
+            const uuid = document.getElementById('uuid').value.trim() || 'test-user-' + Date.now();
+            
+            if (!publishKey || !subscribeKey) {
+                log('❌ Please enter both publish and subscribe keys first', 'error');
+                return;
+            }
+            
+            try {
+                log('🚀 Initializing PubNub connection...', 'info');
+                
+                // Create PubNub instance
+                pubnub = new PubNub({
+                    publishKey: publishKey,
+                    subscribeKey: subscribeKey,
+                    uuid: uuid,
+                    presenceTimeout: 60,
+                    heartbeatInterval: 30
+                });
+                
+                log(`📡 PubNub instance created with UUID: ${uuid}`, 'success');
+                
+                // Add listeners
+                pubnub.addListener({
+                    status: function(statusEvent) {
+                        log(`📡 Status Event: ${statusEvent.category}`, 'info');
+                        
+                        if (statusEvent.category === 'PNConnectedCategory') {
+                            isConnected = true;
+                            log('✅ Successfully connected to PubNub!', 'success');
+                            updateUI();
+                        } else if (statusEvent.category === 'PNDisconnectedCategory' || 
+                                   statusEvent.category === 'PNNetworkDownCategory') {
+                            isConnected = false;
+                            log('❌ Disconnected from PubNub', 'error');
+                            updateUI();
+                        } else if (statusEvent.category === 'PNConnectionErrorCategory') {
+                            log(`❌ Connection Error: ${statusEvent.errorData}`, 'error');
+                        }
+                    },
+                    
+                    message: function(messageEvent) {
+                        log(`📨 Message received on channel '${messageEvent.channel}': ${JSON.stringify(messageEvent.message)}`, 'success');
+                    },
+                    
+                    error: function(errorEvent) {
+                        log(`❌ PubNub Error: ${JSON.stringify(errorEvent)}`, 'error');
+                    }
+                });
+                
+                log('✅ PubNub listeners added successfully', 'success');
+                
+            } catch (error) {
+                log(`❌ Failed to initialize PubNub: ${error.message}`, 'error');
+            }
+        }
+
+        function disconnect() {
+            if (pubnub) {
+                try {
+                    pubnub.unsubscribeAll();
+                    pubnub.removeAllListeners();
+                    pubnub = null;
+                    isConnected = false;
+                    log('🔌 Disconnected from PubNub', 'info');
+                    updateUI();
+                    
+                    // Reset channel statuses
+                    document.getElementById('questionStatus').textContent = 'Not subscribed';
+                    document.getElementById('answerStatus').textContent = 'Not subscribed';
+                    
+                } catch (error) {
+                    log(`❌ Error disconnecting: ${error.message}`, 'error');
+                }
+            }
+        }
+
+        function subscribeToChannel(channel) {
+            if (!pubnub || !isConnected) {
+                log(`❌ Cannot subscribe: not connected to PubNub`, 'error');
+                return;
+            }
+            
+            try {
+                pubnub.subscribe({
+                    channels: [channel],
+                    withPresence: false
+                });
+                
+                log(`✅ Subscribed to channel: ${channel}`, 'success');
+                document.getElementById(`${channel}Status`).textContent = 'Subscribed';
+                
+            } catch (error) {
+                log(`❌ Failed to subscribe to ${channel}: ${error.message}`, 'error');
+            }
+        }
+
+        function unsubscribeFromChannel(channel) {
+            if (!pubnub) {
+                log(`❌ Cannot unsubscribe: not connected to PubNub`, 'error');
+                return;
+            }
+            
+            try {
+                pubnub.unsubscribe({
+                    channels: [channel]
+                });
+                
+                log(`✅ Unsubscribed from channel: ${channel}`, 'info');
+                document.getElementById(`${channel}Status`).textContent = 'Not subscribed';
+                
+            } catch (error) {
+                log(`❌ Failed to unsubscribe from ${channel}: ${error.message}`, 'error');
+            }
+        }
+
+        function publishToChannel(channel) {
+            if (!pubnub || !isConnected) {
+                log(`❌ Cannot publish: not connected to PubNub`, 'error');
+                return;
+            }
+            
+            const message = document.getElementById('testMessage').value;
+            let messageObj;
+            
+            try {
+                messageObj = JSON.parse(message);
+            } catch (error) {
+                messageObj = { text: message, timestamp: new Date().toISOString() };
+            }
+            
+            pubnub.publish({
+                channel: channel,
+                message: messageObj
+            }).then(function(result) {
+                log(`✅ Message published to ${channel}: ${JSON.stringify(messageObj)}`, 'success');
+            }).catch(function(error) {
+                log(`❌ Failed to publish to ${channel}: ${error.message}`, 'error');
+            });
+        }
+
+        function clearLogs() {
+            logs = [];
+            document.getElementById('logs').innerHTML = '';
+            log('🧹 Logs cleared', 'info');
+        }
+
+        function exportLogs() {
+            const logText = logs.map(log => `[${log.timestamp}] ${log.message}`).join('\n');
+            const blob = new Blob([logText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `pubnub-test-logs-${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            log('📁 Logs exported', 'info');
+        }
+
+        // Auto-connect if we have saved config
+        window.addEventListener('load', function() {
+            const savedPublishKey = localStorage.getItem('pubnub_publish_key');
+            const savedSubscribeKey = localStorage.getItem('pubnub_subscribe_key');
+            
+            if (savedPublishKey && savedSubscribeKey) {
+                log('🔄 Auto-connecting with saved configuration...', 'info');
+                setTimeout(connect, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
+
